@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platforma — ARKUSZ</title>
+  <meta name="description" content="Platforma ARKUSZ: ścieżki teorii Excela, karty funkcji, przepisy, wykresy, statystyka, aplikacje i ściągi. Czysta teoria bez testów.">
+  <meta name="theme-color" content="#0c1f18">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("arkusz-theme");
+        if (!theme) {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        var query = new URLSearchParams(location.search).get("lang");
+        var lang = query === "en" || query === "pl"
+          ? query
+          : localStorage.getItem("arkusz-lang") === "en" ? "en" : "pl";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b4f'/%3E%3Crect x='7' y='7' width='7' height='7' fill='%23fffdf7'/%3E%3Crect x='18' y='7' width='7' height='7' fill='%23d9f06d'/%3E%3Crect x='7' y='18' width='7' height='7' fill='%23fffdf7'/%3E%3Crect x='18' y='18' width='7' height='7' fill='%23fffdf7' opacity='.35'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/platform.css">
+</head>
+<body class="platform-body">
+  <a class="skip-link" href="#view">Przejdź do treści</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="logo" href="index.html" aria-label="ARKUSZ — strona główna">
+          <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>ARKUSZ<small>akademia excela</small></span>
+        </a>
+        <button class="sidebar-search" data-open-search type="button">
+          <span data-icon="search"></span>
+          <span>Szukaj…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Nawigacja platformy">
+        <div class="side-group">
+          <p class="side-label">Nauka</p>
+          <a class="side-link" data-nav="start" href="#/start"><span data-icon="home"></span>Start</a>
+          <a class="side-link" data-nav="sciezki" href="#/sciezki"><span data-icon="route"></span>Ścieżki<span class="tag" data-count-chapters>24</span></a>
+        </div>
+        <div class="side-group">
+          <p class="side-label">Biblioteka</p>
+          <a class="side-link" data-nav="funkcje" href="#/funkcje"><span data-icon="sigma"></span>Funkcje<span class="tag" data-count-functions>85</span></a>
+          <a class="side-link" data-nav="przepisy" href="#/przepisy"><span data-icon="book"></span>Przepisy</a>
+          <a class="side-link" data-nav="wykresy" href="#/wykresy"><span data-icon="chart"></span>Wykresy</a>
+        </div>
+        <div class="side-group">
+          <p class="side-label">Tematy</p>
+          <a class="side-link" data-nav="statystyka" href="#/statystyka"><span data-icon="activity"></span>Statystyka</a>
+          <a class="side-link" data-nav="aplikacje" href="#/aplikacje"><span data-icon="layout"></span>Aplikacje</a>
+        </div>
+        <div class="side-group">
+          <p class="side-label">Więcej</p>
+          <a class="side-link" data-nav="sciagi" href="#/sciagi"><span data-icon="keyboard"></span>Ściągi</a>
+        </div>
+      </nav>
+
+      <div class="side-progress">
+        <div class="side-progress-top">
+          <div class="ring" id="side-ring" style="--p:0"><span id="side-ring-num">0%</span></div>
+          <div>
+            <strong id="side-progress-text">0 z 24 rozdziałów</strong>
+            <small>czysta teoria, bez testów</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <a href="index.html"><span data-icon="arrowLeft"></span>Strona główna</a>
+        <span>v1.0</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" data-backdrop></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn burger" data-burger type="button" aria-label="Otwórz menu">
+          <span data-icon="menu"></span>
+        </button>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Ścieżka nawigacji"></nav>
+        <div class="top-actions">
+          <button class="top-search" data-open-search type="button" aria-label="Otwórz wyszukiwarkę">
+            <span data-icon="search"></span>
+            <span>Szukaj</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div class="lang-switch lang-switch--compact" role="group" aria-label="Język / Language">
+            <button class="lang-btn" data-set-lang="pl" type="button" aria-pressed="true">PL</button>
+            <button class="lang-btn" data-set-lang="en" type="button" aria-pressed="false">EN</button>
+          </div>
+          <button class="icon-btn" data-theme-toggle type="button" aria-label="Zmień motyw"></button>
+          <a class="icon-btn" href="index.html" aria-label="Wróć na stronę główną" title="Strona główna">
+            <span data-icon="external"></span>
+          </a>
+        </div>
+      </header>
+
+      <main class="app-content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap" style="padding:40px 0">
+      <h1>ARKUSZ wymaga JavaScriptu</h1>
+      <p>Platforma jest statyczna, ale nawigacja i wyszukiwarka potrzebują włączonego JavaScriptu w przeglądarce.</p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/data/functions-math.js"></script>
+  <script src="assets/js/data/functions-stats.js"></script>
+  <script src="assets/js/data/functions-logic-text.js"></script>
+  <script src="assets/js/data/functions-lookup-date.js"></script>
+  <script src="assets/js/data/functions-finance-info-array.js"></script>
+  <script src="assets/js/data/theory-foundations.js"></script>
+  <script src="assets/js/data/theory-craft.js"></script>
+  <script src="assets/js/data/theory-stats-apps.js"></script>
+  <script src="assets/js/data/reference.js"></script>
+  <script src="assets/js/data/en/functions-math.en.js"></script>
+  <script src="assets/js/data/en/functions-stats.en.js"></script>
+  <script src="assets/js/data/en/functions-logic-text.en.js"></script>
+  <script src="assets/js/data/en/functions-lookup-date.en.js"></script>
+  <script src="assets/js/data/en/functions-finance-info-array.en.js"></script>
+  <script src="assets/js/data/en/theory-foundations.en.js"></script>
+  <script src="assets/js/data/en/theory-craft.en.js"></script>
+  <script src="assets/js/data/en/theory-stats-apps.en.js"></script>
+  <script src="assets/js/data/en/reference.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

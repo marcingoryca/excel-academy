@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARKUSZ — akademia Excela. Teoria, funkcje, wykresy</title>
+  <meta name="description" content="Polska akademia Excela: 24 rozdziały czystej teorii, 85 kart funkcji z przykładami, przepisy, wykresy, statystyka i projektowanie aplikacji w arkuszu. Bez testów.">
+  <meta name="theme-color" content="#0f6b4f">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("arkusz-theme");
+        if (!theme) {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        var query = new URLSearchParams(location.search).get("lang");
+        var lang = query === "en" || query === "pl"
+          ? query
+          : localStorage.getItem("arkusz-lang") === "en" ? "en" : "pl";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("data-lang", lang);
+      } catch (error) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b4f'/%3E%3Crect x='7' y='7' width='7' height='7' fill='%23fffdf7'/%3E%3Crect x='18' y='7' width='7' height='7' fill='%23d9f06d'/%3E%3Crect x='7' y='18' width='7' height='7' fill='%23fffdf7'/%3E%3Crect x='18' y='18' width='7' height='7' fill='%23fffdf7' opacity='.35'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-nav" id="site-nav">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="ARKUSZ — strona główna">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>ARKUSZ<small>akademia excela</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Nawigacja strony głównej">
+        <a href="#program">Program</a>
+        <a href="#funkcje">Funkcje</a>
+        <a href="#wykresy">Wykresy</a>
+        <a href="#statystyka">Statystyka</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button class="lang-btn" data-set-lang="pl" type="button" aria-pressed="true">PL</button>
+          <button class="lang-btn" data-set-lang="en" type="button" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" data-theme-toggle type="button" aria-label="Zmień motyw"></button>
+        <a class="btn btn--ghost btn--sm" href="platform.html#/start">Platforma</a>
+        <a class="btn btn--primary btn--sm" href="platform.html#/start">Zacznij naukę</a>
+        <button class="icon-btn nav-burger" data-landing-menu type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#program">Program</a>
+      <a href="#funkcje">Funkcje</a>
+      <a href="#wykresy">Wykresy</a>
+      <a href="#statystyka">Statystyka</a>
+      <a href="#faq">FAQ</a>
+      <div class="lang-switch lang-switch--compact" role="group" aria-label="Język / Language">
+        <button class="lang-btn" data-set-lang="pl" type="button" aria-pressed="true">PL</button>
+        <button class="lang-btn" data-set-lang="en" type="button" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm" href="platform.html#/start">Otwórz platformę</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Akademia Excela · czysta teoria</span>
+          <h1>Excel to język.<br>Naucz się nim <em>mówić</em>.</h1>
+          <p class="hero-lead">Krótkie rozdziały, karty funkcji z przykładami i przepisy na konkretne zadania. Wszystko po polsku, bez testów i bez zgadywania, od czego zacząć.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="platform.html#/start">
+              Otwórz platformę
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#program">Zobacz program</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong data-count-functions>85</strong><span>kart funkcji</span></div>
+            <div><strong data-count-chapters>24</strong><span>rozdziały teorii</span></div>
+            <div><strong data-count-tracks>7</strong><span>ścieżek</span></div>
+            <div><strong data-count-recipes>10</strong><span>przepisów</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="sheet-shell">
+            <div class="sheet-top">
+              <i></i><i></i><i></i>
+              <span class="sheet-name">raport_sprzedaz_2026.xlsx</span>
+            </div>
+            <div class="sheet-formula">
+              <b>A2</b>
+              <span><span class="fx">=SUMA.JEŻELI</span>(Region; <span class="str">"Północ"</span>; Sprzedaż)</span>
+            </div>
+            <div class="sheet-grid">
+              <div class="corner"></div>
+              <div class="col-head">A</div>
+              <div class="col-head">B</div>
+              <div class="col-head">C</div>
+              <div class="col-head">D</div>
+              <div class="col-head">E</div>
+
+              <div class="row-head">1</div>
+              <div class="cell head">Region</div>
+              <div class="cell head">Kanał</div>
+              <div class="cell head">Sprzedaż</div>
+              <div class="cell head">Cel</div>
+              <div class="cell head">Status</div>
+
+              <div class="row-head">2</div>
+              <div class="cell">Północ</div>
+              <div class="cell">Online</div>
+              <div class="cell num">248 900</div>
+              <div class="cell num">220 000</div>
+              <div class="cell good">+13%</div>
+
+              <div class="row-head">3</div>
+              <div class="cell">Południe</div>
+              <div class="cell">Salon</div>
+              <div class="cell num">196 400</div>
+              <div class="cell num">210 000</div>
+              <div class="cell bad">−6%</div>
+
+              <div class="row-head">4</div>
+              <div class="cell">Wschód</div>
+              <div class="cell">Online</div>
+              <div class="cell num">172 100</div>
+              <div class="cell num">160 000</div>
+              <div class="cell good">+8%</div>
+
+              <div class="row-head">5</div>
+              <div class="cell">Zachód</div>
+              <div class="cell">Partner</div>
+              <div class="cell num">210 800</div>
+              <div class="cell num">200 000</div>
+              <div class="cell good">+5%</div>
+
+              <div class="row-head">6</div>
+              <div class="cell head">Razem</div>
+              <div class="cell"></div>
+              <div class="cell num hot">828 200</div>
+              <div class="cell num">790 000</div>
+              <div class="cell hot">+5%</div>
+            </div>
+            <div class="sheet-bottom">
+              <div class="mini-chart">
+                <span style="height:34%"></span>
+                <span style="height:52%"></span>
+                <span style="height:44%"></span>
+                <span style="height:72%"></span>
+                <span style="height:61%"></span>
+                <span style="height:88%"></span>
+                <span style="height:100%"></span>
+              </div>
+              <div class="sheet-kpi">
+                <small>Wzrost Q4</small>
+                <strong>+18,4%</strong>
+                <em>cel: +12%</em>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-card--count">
+            <span class="num" data-count-functions>85</span>
+            <span>kart funkcji</span>
+          </div>
+          <div class="float-card float-card--growth">
+            <small>Twój postęp</small>
+            <strong id="hero-progress">0%</strong>
+            <svg class="spark" viewBox="0 0 140 30" aria-hidden="true">
+              <path d="M2 25 L22 21 L42 23 L62 16 L82 18 L102 10 L122 12 L138 4"/>
+            </svg>
+          </div>
+          <div class="art-note"><span class="dot"></span>Teoria · przykłady · bez testów</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><b>=X.WYSZUKAJ</b> wyszukiwanie</span>
+        <span><b>=SUMA.WARUNKÓW</b> wiele warunków</span>
+        <span><b>=FILTRUJ</b> tablice dynamiczne</span>
+        <span><b>=JEŻELI</b> logika</span>
+        <span><b>=LET</b> czytelne kroki</span>
+        <span><b>=INDEKS</b> pozycja</span>
+        <span><b>=DZIEŃ.ROBOCZY</b> terminy</span>
+        <span><b>=KWARTYL</b> statystyka</span>
+        <span><b>=UNIKAT</b> lista bez duplikatów</span>
+        <span><b>=LAMBDA</b> własne funkcje</span>
+        <span><b>=X.WYSZUKAJ</b> wyszukiwanie</span>
+        <span><b>=SUMA.WARUNKÓW</b> wiele warunków</span>
+        <span><b>=FILTRUJ</b> tablice dynamiczne</span>
+        <span><b>=JEŻELI</b> logika</span>
+        <span><b>=LET</b> czytelne kroki</span>
+        <span><b>=INDEKS</b> pozycja</span>
+        <span><b>=DZIEŃ.ROBOCZY</b> terminy</span>
+        <span><b>=KWARTYL</b> statystyka</span>
+        <span><b>=UNIKAT</b> lista bez duplikatów</span>
+        <span><b>=LAMBDA</b> własne funkcje</span>
+      </div>
+    </div>
+
+    <section class="section" id="program">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Program</span>
+            <h2>Siedem ścieżek.<br><em>Zero testów.</em></h2>
+          </div>
+          <p>Od anatomii arkusza po projektowanie aplikacji. Każdy rozdział kończy się pięcioma rzeczami do zapamiętania — bez quizu i bez oceny.</p>
+        </div>
+        <div class="track-list" id="track-list"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="funkcje">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Biblioteka funkcji</span>
+            <h2>Każda funkcja ma <em>swoją kartę</em>.</h2>
+          </div>
+          <p>Polskie nazwy, składnia, przykłady i lista pułapek. Bez skrótów, które trzeba zgadywać.</p>
+        </div>
+        <div class="cat-strip" id="cat-strip"></div>
+        <div class="function-grid" id="function-grid"></div>
+        <div class="section-foot">
+          <span>Szukaj po nazwie, zastosowaniu i kategorii. Filtruj poziom i kopiuj składnię.</span>
+          <a class="btn btn--ghost btn--sm" href="platform.html#/funkcje">Cała biblioteka</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="split-copy">
+          <span class="eyebrow">Karty funkcji</span>
+          <h2>Jedna funkcja.<br><em>Cała karta.</em></h2>
+          <p>Zamiast zdania i składni: opis działania, argumenty, trzy lub cztery przykłady z wynikiem, dobre praktyki i to, na co naprawdę uważać.</p>
+          <ul class="feature-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Składnia gotowa do skopiowania, z polskim separatorem.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Przykłady z konkretnym wynikiem, nie tylko opisem.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Lista błędów, które psują wynik po cichu.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Powiązane funkcje, gdy trzeba pójść dalej.</li>
+          </ul>
+        </div>
+        <div class="sample-card" id="sample-card"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="wykresy">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Wizualizacja</span>
+            <h2>Wykres jest <em>argumentem</em>.</h2>
+          </div>
+          <p>Najpierw pytanie, potem typ. Osiem wykresów z podpowiedzią, kiedy działają, i anatomia formatowania bez zbędnego atramentu.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <header><h3>Kolumnowy</h3><span>Porównanie</span></header>
+            <div class="chart-box" data-chart="column"></div>
+            <p>Kategorie obok siebie, posortowane według wartości. Oś Y zawsze od zera.</p>
+          </article>
+          <article class="chart-card">
+            <header><h3>Liniowy</h3><span>Trend</span></header>
+            <div class="chart-box" data-chart="line"></div>
+            <p>Ciągła oś czasu, jeden przekaz. Ostatni punkt podpisany bezpośrednio.</p>
+          </article>
+          <article class="chart-card">
+            <header><h3>Punktowy</h3><span>Związek</span></header>
+            <div class="chart-box" data-chart="scatter"></div>
+            <p>Dwie zmienne i pytanie o korelację. Trendline nie dowodzi przyczyny.</p>
+          </article>
+        </div>
+        <div class="rules-grid">
+          <div class="rule"><b>01</b><span>Sortuj kategorie, jeśli kolejność nie ma znaczenia.</span></div>
+          <div class="rule"><b>02</b><span>Kolumny zaczynaj od zera — inaczej porównanie kłamie.</span></div>
+          <div class="rule"><b>03</b><span>Kołowy tylko dla 2–5 części, które sumują się do całości.</span></div>
+          <div class="rule"><b>04</b><span>Jeden kolor akcentu. Reszta neutralna.</span></div>
+          <div class="rule"><b>05</b><span>Tytuł to teza, nie nazwa zmiennej.</span></div>
+          <div class="rule"><b>06</b><span>Bez 3D, cieni i gradientów, jeśli nie niosą informacji.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="statystyka">
+      <div class="wrap">
+        <div class="stats-panel">
+          <div>
+            <span class="eyebrow">Statystyka</span>
+            <h2>Średnia kłamie, <em>gdy dane są krzywe</em>.</h2>
+            <p>Mediana, rozrzut i kształt rozkładu opowiadają to, czego jedna liczba nie powie. Formuły, reguła 68–95–99,7 i korelacja bez wniosków o przyczynowości.</p>
+            <div class="formula-stack">
+              <div class="formula-pill"><span>mediana</span>=MEDIANA(B2:B120)</div>
+              <div class="formula-pill"><span>rozrzut</span>=ODCHYLENIE.STANDARDOWE.PRÓBKI(B2:B120)</div>
+              <div class="formula-pill"><span>z-score</span>=(B2-ŚREDNIA(B2:B120))/ODCHYLENIE.STANDARDOWE.PRÓBKI(B2:B120)</div>
+            </div>
+          </div>
+          <div class="normal-card">
+            <header><span>Rozkład normalny</span><span>68 · 95 · 99,7</span></header>
+            <div id="normal-curve"></div>
+            <div class="normal-stats">
+              <div><strong>68%</strong><span>w ±1σ</span></div>
+              <div><strong>95%</strong><span>w ±2σ</span></div>
+              <div><strong>99,7%</strong><span>w ±3σ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="aplikacje">
+      <div class="wrap app-grid">
+        <div>
+          <span class="eyebrow">Aplikacje w Excelu</span>
+          <h2>Arkusz może być <em>narzędziem</em>.</h2>
+          <p>Formularz, który prowadzi użytkownika. Walidacja, która nie pozwala wpisać błędu. Ochrona logiki i dashboard, który w pięć sekund mówi, co wymaga uwagi.</p>
+          <ul class="feature-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Rozdzielone warstwy: wejście, logika, raport.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Walidacja, listy zależne i komunikaty zamiast instrukcji.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Formatowanie warunkowe, które podświetla wyjątki.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Ochrona i dokumentacja, żeby plik przetrwał rok.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top:26px">
+            <a class="btn btn--primary btn--sm" href="platform.html#/aplikacje">Zobacz zasady</a>
+          </div>
+        </div>
+        <div class="dash-mock" aria-hidden="true">
+          <div class="dash-top"><span class="title">Sprzedaż · Q4</span><span class="date">14.12.2026</span></div>
+          <div class="dash-kpis">
+            <div class="dash-kpi"><small>Przychód</small><strong>1,24 mln</strong><em>+12,4%</em></div>
+            <div class="dash-kpi"><small>Marża</small><strong>38,2%</strong><em class="down">−1,1 pkt</em></div>
+            <div class="dash-kpi"><small>Cel</small><strong>93%</strong><em>+4,0%</em></div>
+          </div>
+          <div class="dash-chart">
+            <header><span>Trend tygodniowy</span><span>12 tyg.</span></header>
+            <svg viewBox="0 0 320 118" preserveAspectRatio="none">
+              <path d="M0 96 L29 88 L58 90 L87 76 L116 80 L145 66 L174 70 L203 54 L232 58 L261 40 L290 44 L320 26 L320 118 L0 118 Z" fill="var(--green)" opacity="0.1"/>
+              <polyline points="0,96 29,88 58,90 87,76 116,80 145,66 174,70 203,54 232,58 261,40 290,44 320,26" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="320" cy="26" r="3" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+          <div class="dash-bars">
+            <div class="dash-bar"><span>Północ</span><div class="track"><div class="fill" style="width:88%"></div></div><span>88%</span></div>
+            <div class="dash-bar"><span>Zachód</span><div class="track"><div class="fill" style="width:72%"></div></div><span>72%</span></div>
+            <div class="dash-bar"><span>Południe</span><div class="track"><div class="fill alt" style="width:61%"></div></div><span>61%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq">
+        <div>
+          <span class="eyebrow">Pytania</span>
+          <h2>Zanim <em>zaczniesz</em>.</h2>
+          <p class="deck" style="margin-top:16px">Najkrótsza wersja: teoria, przykłady i przepisy. Bez testów, bez egzaminów, bez konta.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy platforma zawiera testy?</summary>
+            <p>Nie. ARKUSZ jest czystą teorią: rozdziały, karty funkcji i przepisy. Postęp oznacza przeczytane rozdziały, a nie zdane quizy. Nie ma ocen ani egzaminów.</p>
+          </details>
+          <details>
+            <summary>Dla kogo jest ta akademia?</summary>
+            <p>Dla osób, które zaczynają od zera, i dla tych, które znają Excela na tyle, by wiedzieć, że brakuje im systemu. Ścieżki mają poziomy od „od zera” do „średnio zaawansowane”.</p>
+          </details>
+          <details>
+            <summary>Czy muszę mieć Excela, żeby korzystać?</summary>
+            <p>Nie do czytania. Przykłady są gotowe do wklejenia, gdy otworzysz arkusz. Warto mieć Excel 365 lub nowszą wersję, jeśli chcesz testować tablice dynamiczne i LET.</p>
+          </details>
+          <details>
+            <summary>Jakie funkcje są opisane?</summary>
+            <p>Ponad osiemdziesiąt kart: matematyka, statystyka, logika, tekst, wyszukiwanie, daty, finanse, informacja i tablice dynamiczne. Wszystkie w polskich nazwach i z separatorem średnika.</p>
+          </details>
+          <details>
+            <summary>Czy postęp się zapisuje?</summary>
+            <p>Tak, lokalnie w przeglądarce. Oznaczone rozdziały i ostatnio otwarte karty zostają na tym urządzeniu. Nie wysyłamy ich na żaden serwer i nie wymagamy logowania.</p>
+          </details>
+          <details>
+            <summary>Od czego zacząć?</summary>
+            <p>Od ścieżki „Fundamenty arkusza”, jeśli Excel jest dla Ciebie nowy. Jeśli pracujesz w nim codziennie, zajrzyj do „Formuł zaawansowanych” albo od razu do biblioteki funkcji.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <span class="eyebrow" style="color:#9fe9c8">Zacznij teraz</span>
+            <h2>Zacznij od jednej formuły.</h2>
+            <p>Potem druga, trzecia i nagle arkusz przestaje być tabelką, a zaczyna odpowiadać na pytania. Bez presji, we własnym tempie.</p>
+          </div>
+          <div class="cta-side">
+            <a class="btn btn--primary" href="platform.html#/start">
+              Otwórz platformę
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="platform.html#/funkcje" style="border-color:rgba(255,255,255,.22);color:#f2f6ef">Przeglądaj funkcje</a>
+            <span class="note">Bez konta · bez testów · po polsku</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            <span>ARKUSZ<small>akademia excela</small></span>
+          </a>
+          <p>Polska akademia Excela skoncentrowana na teorii i praktycznych przykładach. Bez testów, bez sztucznej presji.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platforma</h4>
+          <a href="platform.html#/start">Start</a>
+          <a href="platform.html#/sciezki">Ścieżki</a>
+          <a href="platform.html#/funkcje">Funkcje</a>
+          <a href="platform.html#/przepisy">Przepisy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tematy</h4>
+          <a href="platform.html#/wykresy">Wykresy</a>
+          <a href="platform.html#/statystyka">Statystyka</a>
+          <a href="platform.html#/aplikacje">Aplikacje</a>
+          <a href="platform.html#/sciagi">Ściągi</a>
+        </div>
+        <div class="footer-col">
+          <h4>Informacje</h4>
+          <a href="#program">Program</a>
+          <a href="#faq">FAQ</a>
+          <a href="#statystyka">O statystyce</a>
+          <a href="#funkcje">Biblioteka</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> ARKUSZ · akademia excela</span>
+        <span>Statyczna biblioteka teorii · bez testów</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data/functions-math.js"></script>
+  <script src="assets/js/data/functions-stats.js"></script>
+  <script src="assets/js/data/functions-logic-text.js"></script>
+  <script src="assets/js/data/functions-lookup-date.js"></script>
+  <script src="assets/js/data/functions-finance-info-array.js"></script>
+  <script src="assets/js/data/theory-foundations.js"></script>
+  <script src="assets/js/data/theory-craft.js"></script>
+  <script src="assets/js/data/theory-stats-apps.js"></script>
+  <script src="assets/js/data/reference.js"></script>
+  <script src="assets/js/data/en/functions-math.en.js"></script>
+  <script src="assets/js/data/en/functions-stats.en.js"></script>
+  <script src="assets/js/data/en/functions-logic-text.en.js"></script>
+  <script src="assets/js/data/en/functions-lookup-date.en.js"></script>
+  <script src="assets/js/data/en/functions-finance-info-array.en.js"></script>
+  <script src="assets/js/data/en/theory-foundations.en.js"></script>
+  <script src="assets/js/data/en/theory-craft.en.js"></script>
+  <script src="assets/js/data/en/theory-stats-apps.en.js"></script>
+  <script src="assets/js/data/en/reference.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
